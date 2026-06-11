@@ -1,0 +1,24 @@
+{
+  "name": "auto-set-apikey",
+  "version": "1.0.0",
+  "description": "One-click API key setup for AI coding CLIs (Claude Code, Codex, Qwen, OpenCode, ...)",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build:win": "bun build ./src/index.ts --compile --target=bun-windows-x64 --outfile dist/auto-set-apikey-win.exe",
+    "build:mac": "bun build ./src/index.ts --compile --target=bun-darwin-x64 --outfile dist/auto-set-apikey-macos",
+    "build:mac-arm": "bun build ./src/index.ts --compile --target=bun-darwin-arm64 --outfile dist/auto-set-apikey-macos-arm64",
+    "build:linux": "bun build ./src/index.ts --compile --target=bun-linux-x64 --outfile dist/auto-set-apikey-linux",
+    "build:linux-arm": "bun build ./src/index.ts --compile --target=bun-linux-arm64 --outfile dist/auto-set-apikey-linux-arm64",
+    "build:all": "bun run build:win && bun run build:mac && bun run build:mac-arm && bun run build:linux && bun run build:linux-arm"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.0.0",
+    "picocolors": "^1.1.1",
+    "smol-toml": "^1.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.5.0"
+  }
+}
