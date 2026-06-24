@@ -72,7 +72,13 @@ async function main() {
 
   const results: { id: CliId; ok: boolean; note?: string }[] = [];
   for (const id of selected) {
-    const def = CLI_REGISTRY.find((c) => c.id === id)!;
+    const def = CLI_REGISTRY.find((c) => c.id === id);
+    if (!def) {
+      results.push({ id, ok: false, note: `unknown CLI id: ${id}` });
+      console.log(pc.red(`   FAIL - unknown CLI id: ${id}`));
+      console.log("");
+      continue;
+    }
     console.log(pc.yellow(`>> ${def.label}`));
     try {
       const r = await configureCli(def, {
@@ -107,6 +113,9 @@ main().catch((e) => {
     console.log("\n" + pc.dim("Da huy."));
     process.exit(0);
   }
-  console.error(pc.red("Loi: "), e);
+  const message = e instanceof Error ? e.message : String(e);
+  const stack = e instanceof Error ? e.stack : undefined;
+  console.error(pc.red(`Loi: ${message}`));
+  if (stack) console.error(pc.dim(stack));
   process.exit(1);
 });
