@@ -8,7 +8,12 @@ export function home(): string {
 }
 
 export function ensureDir(dir: string) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`Failed to create directory ${dir}: ${msg}`);
+  }
 }
 
 export function backupIfExists(file: string) {
@@ -18,13 +23,23 @@ export function backupIfExists(file: string) {
     .replace(/[-:T]/g, "")
     .replace(/\..+/, "");
   const bak = `${file}.bak-${stamp}`;
-  fs.copyFileSync(file, bak);
-  console.log(pc.dim(`   backup -> ${bak}`));
+  try {
+    fs.copyFileSync(file, bak);
+    console.log(pc.dim(`   backup -> ${bak}`));
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.log(pc.yellow(`   WARNING: backup failed for ${file}: ${msg}`));
+  }
 }
 
 export function writeUtf8(file: string, content: string) {
   ensureDir(path.dirname(file));
-  fs.writeFileSync(file, content, { encoding: "utf8" });
+  try {
+    fs.writeFileSync(file, content, { encoding: "utf8" });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`Failed to write ${file}: ${msg}`);
+  }
 }
 
 export function writeJson(file: string, obj: unknown) {
