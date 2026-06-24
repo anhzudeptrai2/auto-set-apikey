@@ -1,16 +1,10 @@
-import path from "node:path";
-import { home, backupIfExists, writeUtf8 } from "../utils/fs";
+import { normalizeBaseUrl } from "../utils/url";
+import { buildEnvContent } from "../utils/env-file";
+import { writeConfigFiles } from "../utils/config-writer";
 import type { CliHandler } from "../types";
 
 export const configureHermes: CliHandler = async (_def, ctx) => {
-  const dir = path.join(home(), ".hermes");
-  const configFile = path.join(dir, "config.yaml");
-  const envFile = path.join(dir, ".env");
-
-  backupIfExists(configFile);
-  backupIfExists(envFile);
-
-  const baseUrl = ctx.baseUrl.replace(/\/+$/, "") + "/v1";
+  const baseUrl = normalizeBaseUrl(ctx.baseUrl);
 
   const yaml = [
     `model:`,
@@ -20,10 +14,10 @@ export const configureHermes: CliHandler = async (_def, ctx) => {
     ``,
   ].join("\n");
 
-  const env = [`OPENAI_API_KEY=${ctx.apiKey}`, ``].join("\n");
+  const env = buildEnvContent({ OPENAI_API_KEY: ctx.apiKey });
 
-  writeUtf8(configFile, yaml);
-  writeUtf8(envFile, env);
-
-  return { note: `${configFile} + .env` };
+  return writeConfigFiles(
+    { segments: [".hermes", "config.yaml"], content: yaml, format: "utf8" },
+    { segments: [".hermes", ".env"], content: env, format: "utf8" },
+  );
 };

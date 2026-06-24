@@ -1,11 +1,7 @@
-import path from "node:path";
-import { home, backupIfExists, writeJson } from "../utils/fs";
+import { writeConfigFiles } from "../utils/config-writer";
 import type { CliHandler } from "../types";
 
 export const configureClaude: CliHandler = async (_def, ctx) => {
-  const file = path.join(home(), ".claude", "settings.json");
-  backupIfExists(file);
-
   const config = {
     env: {
       ANTHROPIC_AUTH_TOKEN: ctx.apiKey,
@@ -29,6 +25,9 @@ export const configureClaude: CliHandler = async (_def, ctx) => {
     theme: "dark",
   };
 
-  writeJson(file, config);
-  return { note: file };
+  return writeConfigFiles({
+    segments: [".claude", "settings.json"],
+    content: config,
+    format: "json",
+  });
 };
