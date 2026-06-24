@@ -1,14 +1,9 @@
-import path from "node:path";
-import { home, backupIfExists, writeJson } from "../utils/fs";
+import { normalizeBaseUrl } from "../utils/url";
+import { writeConfigFiles } from "../utils/config-writer";
 import type { CliHandler } from "../types";
 
 export const configureOpenCode: CliHandler = async (_def, ctx) => {
-  const dir = path.join(home(), ".config", "opencode");
-  const file = path.join(dir, "opencode.json");
-
-  backupIfExists(file);
-
-  const baseUrl = ctx.baseUrl.replace(/\/+$/, "") + "/v1";
+  const baseUrl = normalizeBaseUrl(ctx.baseUrl);
   const config = {
     $schema: "https://opencode.ai/config.json",
     provider: {
@@ -29,6 +24,9 @@ export const configureOpenCode: CliHandler = async (_def, ctx) => {
     model: "labpinky/kr/claude-opus-4.8",
   };
 
-  writeJson(file, config);
-  return { note: file };
+  return writeConfigFiles({
+    segments: [".config", "opencode", "opencode.json"],
+    content: config,
+    format: "json",
+  });
 };

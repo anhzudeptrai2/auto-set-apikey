@@ -1,9 +1,6 @@
-import { spawn, execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { spawn } from "node:child_process";
 import pc from "picocolors";
-
-const pExecFile = promisify(execFile);
-const isWin = process.platform === "win32";
+import { pExecFile, isWin } from "./shell";
 
 export async function commandExists(bin: string): Promise<boolean> {
   try {

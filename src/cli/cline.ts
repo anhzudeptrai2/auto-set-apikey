@@ -1,8 +1,9 @@
 import pc from "picocolors";
+import { normalizeBaseUrl } from "../utils/url";
 import type { CliHandler } from "../types";
 
 export const configureCline: CliHandler = async (_def, ctx) => {
-  const baseUrl = ctx.baseUrl.replace(/\/+$/, "") + "/v1";
+  const baseUrl = normalizeBaseUrl(ctx.baseUrl);
   console.log(pc.dim("   Cline la VSCode extension, khong co CLI/config file."));
   console.log(pc.dim("   Cau hinh thu cong:"));
   console.log("     1) Mo VSCode -> mo Cline panel");
