@@ -2,7 +2,7 @@ node_modules/
 dist/
 *.log
 .DS_Store
-bun.lockb
+# bun.lockb should be committed for reproducible builds
 .env
 *.bak-*
 .tools/

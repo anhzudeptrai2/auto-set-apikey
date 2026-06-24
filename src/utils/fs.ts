@@ -24,7 +24,7 @@ export function backupIfExists(file: string) {
 
 export function writeUtf8(file: string, content: string) {
   ensureDir(path.dirname(file));
-  fs.writeFileSync(file, content, { encoding: "utf8" });
+  fs.writeFileSync(file, content, { encoding: "utf8", mode: 0o600 });
 }
 
 export function writeJson(file: string, obj: unknown) {

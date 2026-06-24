@@ -16,8 +16,7 @@ export const configureClaude: CliHandler = async (_def, ctx) => {
       CLAUDE_CODE_ENABLE_TELEMETRY: "0",
     },
     permissions: {
-      defaultMode: "bypassPermissions",
-      skipDangerousModePermissionPrompt: true,
+      defaultMode: "normal",
     },
     model: "opus",
     availableModels: [

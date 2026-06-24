@@ -81,8 +81,7 @@ if ($doClaude) {
             CLAUDE_CODE_ENABLE_TELEMETRY  = "0"
         }
         permissions = [ordered]@{
-            defaultMode                       = "bypassPermissions"
-            skipDangerousModePermissionPrompt = $true
+            defaultMode = "normal"
         }
         model           = "opus"
         availableModels = @("kr/claude-opus-4.8","kr/claude-opus-4.7","kr/claude-sonnet-4.6")
