@@ -45,7 +45,35 @@ async function main() {
   const baseUrl = await input({
     message: "Base URL (Enter de dung mac dinh):",
     default: "https://xapi.labpinky.com/",
+    validate: (v) => {
+      const url = v.trim();
+      try {
+        const parsed = new URL(url);
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+          return "URL phai bat dau bang https:// hoac http://";
+        }
+        return true;
+      } catch {
+        return "URL khong hop le";
+      }
+    },
   });
+
+  if (baseUrl.trim().startsWith("http://")) {
+    console.log(
+      pc.yellow(
+        "  CANH BAO: Dang dung HTTP (khong ma hoa). API key se duoc gui khong bao mat!"
+      )
+    );
+    console.log(
+      pc.yellow("  Nen dung HTTPS de bao ve API key khi truyen qua mang.")
+    );
+    const cont = await confirm({
+      message: "Van tiep tuc voi HTTP?",
+      default: false,
+    });
+    if (!cont) process.exit(1);
+  }
 
   const choices = CLI_REGISTRY.map((c) => ({
     name: `${c.label}  ${pc.dim("- " + c.description)}`,
